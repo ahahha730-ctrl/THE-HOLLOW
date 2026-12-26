@@ -22,7 +22,8 @@ jobs:
           npx cap init "The Hollow" com.thehollow.game --web-dir www
           npx cap add android
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
-          cd android          R=android/app/src/main/res
+          cd android          
+          R=android/app/src/main/res
           rm -rf $R/mipmap-anydpi-v26
           for d in $R/mipmap-*; do cp ../icon.png $d/ic_launcher.png; cp ../icon.png $d/ic_launcher_round.png; done
           ./gradlew assembleDebug
